@@ -6,5 +6,9 @@ export default defineConfig({
     strictPort: true,
     proxy: { '/api': `http://localhost:${process.env.API_PORT ?? 8787}` },
   },
-  build: { target: 'es2022', chunkSizeWarningLimit: 2000 },
+  build: {
+    target: 'es2022',
+    chunkSizeWarningLimit: 2000,
+    rollupOptions: { output: { manualChunks: { three: ['three'], phaser: ['phaser'] } } },
+  },
 });

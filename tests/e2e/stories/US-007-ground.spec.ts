@@ -124,7 +124,7 @@ test('US-007: 3D road stays continuous below the horizon on the waterfront @US-0
   await expect.poll(async () => (await game.race<{ started: boolean }>()).started).toBe(true);
   await page.keyboard.down('ArrowUp');
   // Clear the chequered stripe, which spans the entire width of the road.
-  await expect.poll(async () => (await game.race<{z:number}>()).z).toBeGreaterThan(20);
+  await expect.poll(async () => (await game.race<{ z: number }>()).z).toBeGreaterThan(20);
   const result = await page.evaluate(async () => {
     const canvas = document.querySelector<HTMLCanvasElement>('canvas[data-world="Race"]')!;
     const gl = canvas.getContext('webgl2')!;
