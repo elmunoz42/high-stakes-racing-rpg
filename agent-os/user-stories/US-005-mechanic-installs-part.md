@@ -11,7 +11,7 @@ tests:
   e2e: [tests/e2e/stories/US-005.spec.ts]
   unit: [src/rpg/actions.test.ts, src/rpg/carStats.test.ts]
 verified_level: demo
-last_verified: 2026-11-10
+last_verified: 2026-12-15
 ---
 
 As a player, I want my mechanic to fit a part I own, so that my car actually gets better.

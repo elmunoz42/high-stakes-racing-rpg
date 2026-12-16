@@ -1,5 +1,7 @@
 # Race Feel and Visual Pass — Plan
 
+Status: done (2026-11-10). Merged to `main` in PR #1.
+
 ## Task 1: Save spec documentation
 
 This folder; stories US-010 and US-011.

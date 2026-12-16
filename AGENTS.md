@@ -25,7 +25,7 @@ Rules for agents:
 
 <!-- agent-os:end -->
 
-## Project: Racing RPG
+## Project: High Stakes - Racing RPG
 
 A browser game that is half retro pseudo-3D street-car racer and half
 side-scrolling RPG whose characters talk through LLM inference.
@@ -34,12 +34,15 @@ Read in this order before doing anything:
 
 1. `agent-os/product/mission.md`, `game-design.md`, `tech-stack.md`, `roadmap.md`
 2. `agent-os/standards/` (four short files, indexed in `index.yml`)
-3. The current spec: `agent-os/specs/2026-11-09-2300-m1-vertical-slice/plan.md`
+3. The latest spec: `agent-os/specs/2026-11-18-1200-look-map-and-gamepad/`
 
-Current state: M1 vertical slice plus the race feel and visual pass are done
-(stories US-001 to US-017 verified at demo level; latest work is on branch
-`cars-locations-nitrous`). Six locations, six cars, fifteen characters. All art is generated in code under `src/game/art/`. Next: M2 (garage and economy
-depth); shape it with the shape-spec skill first.
+Current state: M1 vertical slice and four follow-up specs are done and merged
+to `main` (PR #1): race feel, cars/locations/nitrous, bars and duels, and
+look/world map/gamepad. Stories US-001 to US-019 at demo level. The game is
+called "High Stakes - Racing RPG". Six locations, six cars, fifteen
+characters, an overworld map, gamepad support. Everything draws at 768×432
+over a 384×216 layout; all art is generated in code under `src/game/art/`.
+Next: M2 (garage and economy depth); shape it with the shape-spec skill first.
 
 Running things: `npm run dev` (real characters, needs `OPENAI_API_KEY` in
 `.env`), `npm run dev:mock` (scripted characters), `npm run check`,

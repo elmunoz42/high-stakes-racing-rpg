@@ -52,6 +52,18 @@ ten race lines per racer for passing, being passed and contact. Also the
 horizon and scenery flicker fix, verified by a frame-to-frame pixel check.
 Stories US-015 to US-017. Pulls rivals-as-characters forward from M3.
 
+## Look, world map and gamepad (done 2026-11-18): spec `2026-11-18-1200-look-map-and-gamepad`
+
+Owner requests after the first full play, merged to `main` in PR #1. A podium
+now announces the next location and points to the Travel board; an overworld
+map replaces the travel list. New look a step above 16-bit: title screen for
+"High Stakes - Racing RPG", 3D-modelled cars with angled turning frames and
+tyre smoke, painted backdrops, angular split-lit characters, and the whole
+game drawn at 768×432 with 2× art. Gamepad support (Xbox on Windows, any
+recognised pad on Mac and Windows). Stories US-012 (extended), US-018, US-019.
+Pulls the world map forward from M3 and gamepad support and part of the art
+forward from M4.
+
 ## M2: Garage and economy depth
 
 - Catalogue grows to about 10 cars and 80 parts, all sourced
@@ -66,7 +78,7 @@ Stories US-015 to US-017. Pulls rivals-as-characters forward from M3.
 ## M3: Career and world
 
 - World map with 5 or more race locations, each with its own town, cast and
-  track, plus travel costs
+  track, plus travel costs (shipped: six locations and an overworld map)
 - Season structure: entry fees, standings, class restrictions, a rival driver
   with their own arc
 - Long-term NPC memory and relationship levels that unlock discounts, deals and
@@ -77,8 +89,10 @@ Stories US-015 to US-017. Pulls rivals-as-characters forward from M3.
 ## M4: Feel and polish
 
 - Final pixel art for cars, towns and characters, with portraits and expressions
+  (cars, characters, portraits and backdrops redone 2026-11-18; expressions
+  and the rect-drawn town buildings still to go)
 - Original soundtrack and engine/tyre audio
-- Gamepad support, key rebinding, settings
+- Gamepad support (shipped 2026-11-18), key rebinding, settings
 - Onboarding and a first-hour story script
 - Performance pass, mobile and touch controls
 
@@ -87,7 +101,8 @@ Stories US-015 to US-017. Pulls rivals-as-characters forward from M3.
 - Hosting decision (owner key with a hosted proxy, or bring-your-own-key)
 - Rate limiting, abuse and content safeguards on the dialogue proxy
 - Raise testing level to production; full security audit
-- Legal review of real car and part names before launch; final game name
+- Legal review of real car and part names before launch (game name chosen: "High Stakes -
+  Racing RPG")
 - Price refresh job for the parts catalogue
 
 ## Later / ideas

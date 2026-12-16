@@ -144,4 +144,12 @@ US-018:
   status: verified
   tags: [input, race, town, ui]
   sets: [demo, production]
-  source: request:2026-11-18
+  source: spec:2026-11-18-1200-look-map-and-gamepad
+
+US-019:
+  file: US-019-see-the-game-in-its-own-look.md
+  title: See the game in its own look
+  status: verified
+  tags: [art, title, race]
+  sets: [demo, production]
+  source: spec:2026-11-18-1200-look-map-and-gamepad

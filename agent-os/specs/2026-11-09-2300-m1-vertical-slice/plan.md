@@ -1,5 +1,7 @@
 # M1 Vertical Slice — Plan
 
+Status: done (2026-11-10). Merged to `main` in PR #1.
+
 Goal: one location, one race, the whole loop playable end to end with
 placeholder art: new career -> town -> talk, buy, install, get sponsored ->
 race -> get paid -> back to town -> save.

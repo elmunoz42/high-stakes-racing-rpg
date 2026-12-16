@@ -11,7 +11,7 @@ tests:
   e2e: [tests/e2e/stories/US-013.spec.ts]
   unit: [src/rpg/actions.test.ts, src/data/catalogue.test.ts]
 verified_level: demo
-last_verified: 2026-11-10
+last_verified: 2026-12-15
 ---
 
 As a player, I want to trade my car in for a faster one, so that I can compete at the tougher locations.

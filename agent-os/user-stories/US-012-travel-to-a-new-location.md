@@ -11,7 +11,7 @@ tests:
   e2e: [tests/e2e/stories/US-012.spec.ts, tests/e2e/stories/US-012-unlock.spec.ts]
   unit: [src/rpg/actions.test.ts, src/save/store.test.ts, src/race/feel.test.ts, src/data/catalogue.test.ts]
 verified_level: demo
-last_verified: 2026-11-10
+last_verified: 2026-12-15
 ---
 
 As a player, I want to travel to new race locations as I prove myself, so that the career has somewhere to go.
