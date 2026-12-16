@@ -11,7 +11,7 @@ tests:
   e2e: [tests/e2e/stories/US-016.spec.ts]
   unit: [src/rpg/actions.test.ts, src/save/store.test.ts, server/tools.test.ts, src/race/feel.test.ts]
 verified_level: demo
-last_verified: 2026-11-10
+last_verified: 2026-12-15
 ---
 
 As a player, I want to challenge a racer to a one-on-one night race for money, so that I can gamble on my own driving.

@@ -1,5 +1,7 @@
 # Cars, Locations and Nitrous — Plan
 
+Status: done (2026-11-10). Merged to `main` in PR #1.
+
 1. Save spec documentation and stories US-012 to US-014.
 2. Horizon fix in the projection, with a unit test.
 3. Catalogue: three sourced cars and parts for them.

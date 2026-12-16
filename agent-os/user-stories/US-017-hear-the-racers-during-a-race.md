@@ -11,7 +11,7 @@ tests:
   e2e: [tests/e2e/stories/US-017.spec.ts]
   unit: [src/race/feel.test.ts]
 verified_level: demo
-last_verified: 2026-11-10
+last_verified: 2026-12-15
 ---
 
 As a player, I want the other racers to say things when we pass or touch, so that the race feels like it is against people.

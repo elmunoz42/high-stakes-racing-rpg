@@ -11,7 +11,7 @@ tests:
   e2e: [tests/e2e/stories/US-002.spec.ts]
   unit: []
 verified_level: demo
-last_verified: 2026-11-10
+last_verified: 2026-12-15
 ---
 
 As a player, I want to walk a side-scrolling town and go into its buildings, so that the race location feels like a place.

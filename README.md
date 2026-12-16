@@ -1,4 +1,4 @@
-# Racing RPG (working title)
+# High Stakes - Racing RPG
 
 A browser game in two equal halves:
 

@@ -11,7 +11,7 @@ tests:
   e2e: [tests/e2e/stories/US-015.spec.ts]
   unit: [src/data/catalogue.test.ts, server/prompt.test.ts]
 verified_level: demo
-last_verified: 2026-11-10
+last_verified: 2026-12-15
 ---
 
 As a player, I want a bar in every city where the other racers hang out, so that my rivals are people I can talk to.

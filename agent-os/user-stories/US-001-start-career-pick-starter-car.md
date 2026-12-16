@@ -11,7 +11,7 @@ tests:
   e2e: [tests/e2e/stories/US-001.spec.ts]
   unit: [src/data/catalogue.test.ts]
 verified_level: demo
-last_verified: 2026-11-10
+last_verified: 2026-12-15
 ---
 
 As a new player, I want to start a career and choose a real starter car, so that I have a car and a budget to begin with.

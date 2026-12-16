@@ -11,7 +11,7 @@ tests:
   e2e: [tests/e2e/stories/US-011.spec.ts]
   unit: []
 verified_level: demo
-last_verified: 2026-11-10
+last_verified: 2026-12-15
 ---
 
 As a player, I want the HUD to show revs, gear and where everyone is on the lap, so that I can judge shifts, gaps and progress at a glance.

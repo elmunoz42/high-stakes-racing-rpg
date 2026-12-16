@@ -88,6 +88,8 @@ export class RaceScene extends Phaser.Scene {
   private steer = 0;
   private heading = 0;
   private clock = 0;
+  /** The player's car frame: 0 straight, ±1 turning, ±2 full lock (test hook). */
+  private playerFrame = 0;
   private lastGear = 1;
   private lastContacts = 0;
   private playerSprite: SpriteDraw | null = null;
@@ -138,6 +140,7 @@ export class RaceScene extends Phaser.Scene {
     this.steer = 0;
     this.heading = 0;
     this.clock = 0;
+    this.playerFrame = 0;
     this.lastGear = 1;
     this.lastContacts = 0;
     this.pool = [];
@@ -202,6 +205,7 @@ export class RaceScene extends Phaser.Scene {
           slide: p.slide,
           draft: p.draft,
           smoke: this.particles.filter((q) => q.kind === 'smoke').length,
+          carFrame: this.playerFrame,
           nitroShots: p.nitroShots,
           boosting: p.nitroT > 0,
           trackId: this.sim.track.def.id,
@@ -430,6 +434,7 @@ export class RaceScene extends Phaser.Scene {
     const base = s.car
       ? carRearTexture(this, s.car.body, s.car.color, steerFrame(s.car.steer), s.car.braking)
       : s.key;
+    if (s.car?.isPlayer) this.playerFrame = steerFrame(s.car.steer);
     // Your own car is always about texture size: draw it exactly 1:1, crisp,
     // rather than from a slightly enlarged smoothed copy.
     const native = !!s.car?.isPlayer && s.w > CAR_W * 0.8 && s.w < CAR_W * 1.3;

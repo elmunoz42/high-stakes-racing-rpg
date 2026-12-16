@@ -3,7 +3,7 @@ id: US-018
 title: Play with a gamepad
 status: verified
 priority: should
-source: request:2026-11-18 Xbox controller on Windows, gamepads on Mac and Windows
+source: spec:2026-11-18-1200-look-map-and-gamepad
 tags: [input, race, town, ui]
 sets: [demo, production]
 verify: [browser, unit]
@@ -11,7 +11,7 @@ tests:
   e2e: [tests/e2e/stories/US-018.spec.ts]
   unit: [src/game/padmap.test.ts]
 verified_level: demo
-last_verified: 2026-11-18
+last_verified: 2026-12-15
 ---
 
 As a player, I want to play with an Xbox controller on Windows, or any gamepad my browser recognises on Mac or Windows, so that I can race and explore from the couch.
