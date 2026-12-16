@@ -16,7 +16,7 @@ export function chase(scene: Phaser.Scene, sim: RaceSim, look: LookId) {
     const car = motor(c.body, c.color);
     world.add(car.root);
     if (night && c.isPlayer) {
-      const beam = new T.SpotLight(0xfff0bb, 165, 35, 0.49, 0.7, 1);
+      const beam = new T.SpotLight(0xfff0bb, 430, 35, 0.38, 0.9, 1);
       beam.position.set(0, 0.81, -2);
       beam.target.position.set(0, 0, -14);
       car.root.add(beam, beam.target);
@@ -25,10 +25,13 @@ export function chase(scene: Phaser.Scene, sim: RaceSim, look: LookId) {
   });
   const player = cars.find((a) => a.c.isPlayer)!;
   const length = sim.track.length;
+  const lapTurn = at(length).yaw - at(0).yaw;
   let boost = 0;
   return (time: number, dt: number, rough: number) => {
     const p = player.c,
       d = T.MathUtils.euclideanModulo(p.z, length);
+    // Counter the reset of the local track frame on crossing the stripe.
+    view.sky.rotation.y = (Math.floor(p.z / length) + 1) * lapTurn;
     road(d, time);
     for (const { car, c } of cars) {
       const gap = T.MathUtils.euclideanModulo(c.z - p.z + 15, length) - 15;

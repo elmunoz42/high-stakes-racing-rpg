@@ -854,3 +854,53 @@ body.pad .kb,
 body:not(.pad) .gp {
   display: none;
 }
+
+/* Arcade instruments on the perspective race view. */
+#stage:has([data-world='Race']) .race-hud {
+  font-family: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+  font-style: italic;
+  font-variant-numeric: tabular-nums;
+}
+.race-hud .top .chip {
+  padding: 0.35em 1em;
+  background: linear-gradient(105deg, #161935fa, #151634c9);
+  color: white;
+  border: 0;
+  border-bottom: 0.18em solid #60f4ff;
+  border-radius: 0;
+  clip-path: polygon(0.55em 0, 100% 0, calc(100% - 0.55em) 100%, 0 100%);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+}
+.race-hud .top .chip.big {
+  color: #ffe25d;
+  border-color: #ff426a;
+  font-size: 1.65em;
+  padding: 0.2em 0.85em;
+}
+.race-hud .cluster {
+  box-shadow:
+    inset 0 0 0 0.12em #b8cdff83,
+    0 0.2em 1em #110b2b66;
+  background: radial-gradient(ellipse at 50% 70%, #303775ed, #090b28f5 75%);
+}
+.race-hud .gear {
+  top: 0.82em;
+}
+.race-hud .kmh {
+  bottom: 1.34em;
+  font-size: 1.07em;
+}
+.race-hud .keys {
+  font-style: normal;
+  letter-spacing: 0.02em;
+}
+.race-hud .countdown {
+  color: #fff283;
+  text-shadow:
+    0 0.055em #ff7523,
+    0 0.095em #151335,
+    0.04em 0.13em 0.15em #131134ab;
+  -webkit-text-stroke: 0.025em #221938;
+}

@@ -66,6 +66,7 @@ export function stage(scene: Phaser.Scene, look: LookId) {
   });
   return {
     world,
+    sky,
     camera,
     texture,
     night,
@@ -124,7 +125,7 @@ function panorama(look: LookId, haze: number) {
       for (let i = 0; i < 1900; i++) c.fillRect(rand() * 4096, rand() * 445, 1.5, 1.5);
     }
     for (let i = 0; i < 52; i++) {
-      const x = rand() * 4096,
+      const x = 80 + rand() * 3736,
         y = 230 + rand() * 198;
       for (let j = 0; j < 18; j++) {
         const dx = rand() * 200,
@@ -138,7 +139,7 @@ function panorama(look: LookId, haze: number) {
         c.fill();
       }
     }
-    for (const x of [1830, 3850]) {
+    for (const x of [1830]) {
       const y = night ? 327 : 405;
       const glow = c.createRadialGradient(x, y, 34, x, y, 175);
       glow.addColorStop(0, night ? '#97ffff88' : '#ffed9bff');

@@ -136,6 +136,19 @@ export function course(view: Stage, track: Track, at: ReturnType<typeof route>) 
     opacity: 0.23,
     depthWrite: false,
   });
+  const grit = paint(512, 512, (c) => {
+    c.fillStyle = '#fafafa';
+    c.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 11000; i++) {
+      c.fillStyle = i % 3 ? '#29193415' : '#43254b23';
+      c.fillRect(Math.random() * 512, Math.random() * 512, 2 + Math.random() * 7, 2);
+    }
+    for (let i = 0; i < 16; i++) {
+      c.fillStyle = '#4425520a';
+      c.fillRect(Math.random() * 512, 0, Math.random() * 65, 512);
+    }
+  });
+  grit.wrapS = grit.wrapT = T.RepeatWrapping;
   const land = new Map<string, T.Material>();
   const blocks: { start: number; group: T.Group }[] = [];
   const palmTree = new T.Group();
@@ -181,7 +194,7 @@ export function course(view: Stage, track: Track, at: ReturnType<typeof route>) 
                 ? '#575675'
                 : '#e9c199';
       if (!land.has(tint))
-        land.set(tint, new T.MeshLambertMaterial({ color: tint, side: T.DoubleSide }));
+        land.set(tint, new T.MeshLambertMaterial({ color: tint, map: grit, side: T.DoubleSide }));
       const verge = land.get(tint)!;
       for (const side of [-1, 1]) {
         const coast =
@@ -204,6 +217,30 @@ export function course(view: Stage, track: Track, at: ReturnType<typeof route>) 
         group.add(node);
         return node;
       };
+      if (seg.index % 6 === 0 && ['desert', 'snow', 'forest', 'cliff'].includes(kind)) {
+        const side = seg.index % 12 ? 1 : -1;
+        const n = place(side * (26 + (seg.index % 10)));
+        const snowy = kind === 'snow',
+          arid = kind === 'desert';
+        const height = (arid || snowy ? 11 : 6) + 6 * Math.sin(d);
+        const rock = new T.Mesh(
+          new T.CylinderGeometry(arid ? 6 : 1, 14, height, 7),
+          new T.MeshLambertMaterial({
+            color: snowy ? '#92badd' : arid ? '#c26541' : '#408463',
+            flatShading: true,
+          }),
+        );
+        rock.position.y = height / 2 - 1;
+        n.add(rock);
+        if (snowy || arid) {
+          const cap = new T.Mesh(
+            new T.CylinderGeometry(arid ? 6 : 1, arid ? 7.7 : 5.5, height * 0.32, 7),
+            new T.MeshLambertMaterial({ color: snowy ? '#efffff' : '#f1a25c' }),
+          );
+          cap.position.y = height * 0.86 - 1;
+          n.add(cap);
+        }
+      }
       if (seg.index === 0) {
         const n = place(0);
         for (let i = 0; i < 24; i++)
@@ -259,7 +296,27 @@ export function course(view: Stage, track: Track, at: ReturnType<typeof route>) 
           );
           continue;
         }
+        if (obj.key === 'rock' || obj.key === 'bush') {
+          const rock = obj.key === 'rock';
+          for (let j = -1; j <= 1; j++) {
+            const stone = new T.Mesh(
+              new T.DodecahedronGeometry(1),
+              new T.MeshLambertMaterial({
+                color: rock ? '#998476' : j === 0 ? '#529330' : '#268651',
+                flatShading: true,
+              }),
+            );
+            stone.position.set(j * w * 0.29, 0.19, 0);
+            stone.scale.set(w * 0.34, h * (j === 0 ? 0.84 : 0.53), w * 0.39);
+            stone.rotation.y = d + j;
+            n.add(stone);
+          }
+          continue;
+        }
         if (obj.key.startsWith('pine')) {
+          const cast = box(n, shadow, 0, 0.023, 0, 5, 0.002, 2.56);
+          cast.rotation.y = 0.45;
+          n.scale.setScalar(0.96 + Math.cos(d) * 0.24);
           box(n, '#593c36', 0, 2, 0, 0.35, 4, 0.35);
           for (let i = 0; i < 3; i++) {
             const cone = new T.Mesh(
@@ -306,7 +363,7 @@ export function course(view: Stage, track: Track, at: ReturnType<typeof route>) 
           }),
         );
         face.position.y = h / 2;
-        if (obj.flip) face.scale.x = -1;
+        if (obj.flip && !facade && obj.key !== 'neon') face.scale.x = -1;
         n.add(face);
         if (facade) {
           n.rotation.y -= Math.sign(obj.x) * 1.29;

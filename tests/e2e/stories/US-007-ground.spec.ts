@@ -115,3 +115,48 @@ test.describe('US-007 Race against AI rivals', () => {
     await game.shot('US-007-AC6');
   });
 });
+
+test('US-007: 3D road stays continuous below the horizon on the waterfront @US-007 @demo', async ({
+  game,
+  page,
+}) => {
+  await game.start('fresh-career', 'Race', undefined, '/?seed=42');
+  await expect.poll(async () => (await game.race<{ started: boolean }>()).started).toBe(true);
+  await page.keyboard.down('ArrowUp');
+  // Clear the chequered stripe, which spans the entire width of the road.
+  await expect.poll(async () => (await game.race<{z:number}>()).z).toBeGreaterThan(20);
+  const result = await page.evaluate(async () => {
+    const canvas = document.querySelector<HTMLCanvasElement>('canvas[data-world="Race"]')!;
+    const gl = canvas.getContext('webgl2')!;
+    const buf = new Uint8Array(640 * 4 * 160);
+    const game = window.__game!.game!;
+    let frames = 0,
+      bands = 0;
+    // A gap across the road would expose sky or water for an entire scanline.
+    await new Promise<void>((resolve) => {
+      const check = () => {
+        gl.readPixels(320, 240, 640, 160, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+        for (let row = 0; row < 160; row++) {
+          let asphalt = 0;
+          for (let x = 0; x < 640; x += 4) {
+            const i = 4 * (row * 640 + x);
+            const r = buf[i]!,
+              g = buf[i + 1]!,
+              b = buf[i + 2]!;
+            if (r > 38 && r < 135 && Math.abs(g - r) < 19 && b >= r && b - r < 55) asphalt++;
+          }
+          if (asphalt === 0) bands++;
+        }
+        if (++frames === 65) {
+          game.events.off('postrender', check);
+          resolve();
+        }
+      };
+      game.events.on('postrender', check);
+    });
+    return { frames, bands };
+  });
+  await page.keyboard.up('ArrowUp');
+  expect(result).toEqual({ frames: 65, bands: 0 });
+  await game.shot('US-007-AC6-3D');
+});
