@@ -10,14 +10,14 @@ export function motor(body: Body, color: string) {
   const shell = new T.MeshPhongMaterial({
     color,
     shininess: 55,
-    specular: 0xffc8b6,
+    specular: 0xb89486,
     emissive: new T.Color(color).multiplyScalar(0.19),
     side: T.DoubleSide,
   });
   const trim = new T.MeshPhongMaterial({ color: 0x161927, shininess: 24 });
   const glass = new T.MeshPhongMaterial({
     color: 0x235281,
-    specular: 0xbefcff,
+    specular: 0x6caacb,
     shininess: 16,
     side: T.DoubleSide,
   });
@@ -90,6 +90,16 @@ export function motor(body: Body, color: string) {
     box(root, trim, 0, 0.8, 0.06, 1.44, 0.075, 1.72);
     box(root, glass, 0, 1.045, -0.75, 1.52, 0.52, 0.045).rotation.x = 0.62;
     box(root, trim, 0, 1.26, -0.6, 1.59, 0.046, 0.06);
+  }
+  if (open) {
+    const helmet = new T.Mesh(
+      new T.SphereGeometry(0.197, 20, 14),
+      new T.MeshPhongMaterial({ color: '#ffeabe' }),
+    );
+    helmet.position.set(-0.39, 1.19, 0.265);
+    root.add(helmet);
+    box(root, trim, -0.39, 1.205, 0.26, 0.398, 0.068, 0.197);
+    box(root, shell, 0, 0.898, 1.71, 1.65, 0.055, 0.22);
   }
   const plate = paint(256, 80, (c) => {
     c.fillStyle = '#ffe790';

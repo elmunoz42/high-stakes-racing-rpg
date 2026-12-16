@@ -11,7 +11,7 @@ test.describe('US-007 Race against AI rivals', () => {
     page,
     game,
   }) => {
-    await game.start('fresh-career', 'Race', undefined, '/?seed=42');
+    await game.start('fresh-career', 'Race', undefined, '/?seed=42&graphics=classic');
     await expect
       .poll(async () => (await game.race<{ started: boolean }>()).started, { timeout: 8000 })
       .toBe(true);

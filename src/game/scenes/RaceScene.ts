@@ -1,3 +1,4 @@
+import { chase } from '../three/chase.ts';
 import Phaser from 'phaser';
 import { findCar } from '../../data/catalogue.ts';
 import { createRace } from '../../race/field.ts';
@@ -60,6 +61,7 @@ interface Particle {
 
 export class RaceScene extends Phaser.Scene {
   private sim!: RaceSim;
+  private chase: ReturnType<typeof chase>;
   private road!: Phaser.GameObjects.Graphics;
   private fx!: Phaser.GameObjects.Graphics;
   private sun!: Phaser.GameObjects.Image;
@@ -92,7 +94,7 @@ export class RaceScene extends Phaser.Scene {
   private playerFrame = 0;
   private lastGear = 1;
   private lastContacts = 0;
-  private playerSprite: SpriteDraw | null = null;
+  private playerSprite: Pick<SpriteDraw, 'x' | 'y' | 'w' | 'h'> | null = null;
   private lastList: DrawList | null = null;
   private hud!: {
     speed: HTMLElement;
@@ -146,25 +148,29 @@ export class RaceScene extends Phaser.Scene {
     this.pool = [];
     this.particles = [];
     generateRaceTextures(this);
-    // Build every car's frames now (five yaws, braking or not): made on first
-    // use mid-race, the 2x textures could stutter.
-    for (const car of this.sim.cars)
-      for (let f = -2; f <= 2; f++)
-        for (const braking of [false, true]) carRearTexture(this, car.body, car.color, f, braking);
-    generateLookTextures(this, look);
+    this.chase = chase(this, this.sim, look);
+    if (!this.chase) {
+      // Build every car's frames now (five yaws, braking or not): made on first
+      // use mid-race, the 2x textures could stutter.
+      for (const car of this.sim.cars)
+        for (let f = -2; f <= 2; f++)
+          for (const braking of [false, true])
+            carRearTexture(this, car.body, car.color, f, braking);
+      generateLookTextures(this, look);
 
-    this.sky = this.add
-      .image(0, 0, `bg-sky-${look}`)
-      .setOrigin(0, 0)
-      .setDisplaySize(SCREEN_W, HORIZON_Y + 8);
-    this.sun = this.add
-      .image(250, HORIZON_Y - (look === 'dusk' ? 22 : 56), `bg-body-${look}`)
-      .setScale(1 / HI);
-    this.clouds = new Parallax(this, `bg-clouds-${look}`, 14);
-    this.mountains = new Parallax(this, `bg-mountains-${look}`, HORIZON_Y - 40);
-    this.city = new Parallax(this, `bg-city-${look}`, HORIZON_Y - 41);
-    this.city.setVisible(LOOKS[look].city);
-    this.road = this.add.graphics().setDepth(1);
+      this.sky = this.add
+        .image(0, 0, `bg-sky-${look}`)
+        .setOrigin(0, 0)
+        .setDisplaySize(SCREEN_W, HORIZON_Y + 8);
+      this.sun = this.add
+        .image(250, HORIZON_Y - (look === 'dusk' ? 22 : 56), `bg-body-${look}`)
+        .setScale(1 / HI);
+      this.clouds = new Parallax(this, `bg-clouds-${look}`, 14);
+      this.mountains = new Parallax(this, `bg-mountains-${look}`, HORIZON_Y - 40);
+      this.city = new Parallax(this, `bg-city-${look}`, HORIZON_Y - 41);
+      this.city.setVisible(LOOKS[look].city);
+      this.road = this.add.graphics().setDepth(1);
+    }
     this.fx = this.add.graphics().setDepth(900);
 
     const kb = this.input.keyboard!;
@@ -363,6 +369,13 @@ export class RaceScene extends Phaser.Scene {
       Math.round(Math.sin(this.clock * 47) * amp) - OY,
     );
 
+    if (this.chase) {
+      this.playerSprite = this.chase(this.clock, dt, amp);
+      this.playerFrame = steerFrame(p.steerVisual);
+      this.emitEffects(dt, pct);
+      this.drawEffects(dt, pct);
+      return;
+    }
     const list = buildDrawList(this.sim, cam, this.haze, this.light);
     this.lastList = list;
 
