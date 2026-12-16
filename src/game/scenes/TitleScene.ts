@@ -64,11 +64,12 @@ export class TitleScene extends Phaser.Scene {
     this.logo = this.add.image(TITLE_W / 2, 46, 'title-logo').setScale(1 / HI);
 
     const hasSave = store.hasSave();
-    const newCareer = h(
+    const quick = h(
       'button',
-      { class: hasSave ? '' : 'primary', onclick: () => confirmNew() },
-      'New career',
+      { class: 'primary', onclick: () => goto('Race', { quick: true }) },
+      'Quick Race',
     );
+    const newCareer = h('button', { onclick: () => confirmNew() }, 'New career');
     const cont = hasSave
       ? h(
           'button',
@@ -76,7 +77,7 @@ export class TitleScene extends Phaser.Scene {
           'Continue',
         )
       : null;
-    const menu = h('div', { class: 'menu interactive', role: 'menu' }, cont, newCareer);
+    const menu = h('div', { class: 'menu interactive', role: 'menu' }, quick, cont, newCareer);
     const confirmNew = () => {
       if (!hasSave) return goto('CarPick');
       menu.replaceChildren(
@@ -95,7 +96,7 @@ export class TitleScene extends Phaser.Scene {
         h('div', { class: 'title-foot' }, 'Street cars · real parts · night races for money'),
       ),
     );
-    (cont ?? newCareer).focus();
+    (cont ?? quick).focus();
   }
 
   override update(_t: number, deltaMs: number): void {

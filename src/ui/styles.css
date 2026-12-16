@@ -627,6 +627,7 @@ input[type='text']:focus {
   gap: 0.2em 1em;
 }
 .results footer {
+  gap: 0.6em;
   margin-top: auto;
   display: flex;
   justify-content: flex-end;

@@ -3,6 +3,7 @@ import { fitCamera } from '../view.ts';
 import { findRacer, RIVALS } from '../../data/rivals.ts';
 import { findSponsor } from '../../data/catalogue.ts';
 import { findLocation } from '../../data/locations.ts';
+import type { RaceResult } from '../../race/types.ts';
 import { findTrack } from '../../race/tracks.ts';
 import { usd } from '../../rpg/economy.ts';
 import { store } from '../../save/store.ts';
@@ -17,6 +18,7 @@ export class ResultsScene extends Phaser.Scene {
 
   create(
     data: {
+      quickResult?: RaceResult;
       duel?: { rivalId: string; wagerUsd: number; won: boolean; timeMs: number; trackName: string };
     } = {},
   ): void {
@@ -26,27 +28,34 @@ export class ResultsScene extends Phaser.Scene {
       return;
     }
     this.add.image(0, 0, 'bg-sky').setOrigin(0, 0).setDisplaySize(384, 216).setAlpha(0.6);
-    const state = store.require();
-    const r = state.lastRace;
+    const state = data.quickResult ? null : store.require();
+    const record = state?.lastRace;
+    const r = data.quickResult ?? record;
     if (!r) {
       goto('Town');
       return;
     }
-    const lastSponsorDeal = r.objectiveMet !== null;
+    const lastSponsorDeal = record?.objectiveMet != null;
     const sponsorName =
-      lastSponsorDeal && state.sponsor
+      lastSponsorDeal && state?.sponsor
         ? findSponsor(store.catalogue, state.sponsor.sponsorId)?.name
         : 'VOLTKAT';
     const banter = pickBanter(
       r.position,
       r.order.map((o) => o.name),
     );
-    const opened = r.unlocked ? findLocation(r.unlocked) : null;
-    const back = h(
-      'button',
-      { class: 'primary', onclick: () => goto('Town', { from: 'race' }) },
-      'Back to town',
-    );
+    const opened = record?.unlocked ? findLocation(record.unlocked) : null;
+    const back = data.quickResult
+      ? h(
+          'button',
+          { class: 'primary', onclick: () => goto('Race', { quick: true }) },
+          'Race again',
+        )
+      : h(
+          'button',
+          { class: 'primary', onclick: () => goto('Town', { from: 'race' }) },
+          'Back to town',
+        );
 
     mount(
       'results',
@@ -89,22 +98,23 @@ export class ResultsScene extends Phaser.Scene {
             ),
           ),
         ),
-        h(
-          'div',
-          { class: 'earnings', 'aria-label': 'Earnings' },
-          h('span', {}, `Prize money (P${r.position})`),
-          h('span', { class: 'money', 'data-testid': 'prize' }, usd(r.prizeUsd)),
-          lastSponsorDeal && [
-            h('span', {}, `${sponsorName ?? 'Sponsor'} payout`),
-            h(
-              'span',
-              { class: r.objectiveMet ? 'money' : 'muted', 'data-testid': 'sponsor-payout' },
-              r.objectiveMet ? usd(r.sponsorPayoutUsd) : 'Objective missed: $0',
-            ),
-          ],
-          h('strong', {}, 'New balance'),
-          h('strong', { class: 'money', 'data-testid': 'balance' }, usd(r.balanceAfter)),
-        ),
+        record &&
+          h(
+            'div',
+            { class: 'earnings', 'aria-label': 'Earnings' },
+            h('span', {}, `Prize money (P${r.position})`),
+            h('span', { class: 'money', 'data-testid': 'prize' }, usd(record.prizeUsd)),
+            lastSponsorDeal && [
+              h('span', {}, `${sponsorName ?? 'Sponsor'} payout`),
+              h(
+                'span',
+                { class: record.objectiveMet ? 'money' : 'muted', 'data-testid': 'sponsor-payout' },
+                record.objectiveMet ? usd(record.sponsorPayoutUsd) : 'Objective missed: $0',
+              ),
+            ],
+            h('strong', {}, 'New balance'),
+            h('strong', { class: 'money', 'data-testid': 'balance' }, usd(record.balanceAfter)),
+          ),
         opened &&
           h(
             'p',
@@ -113,7 +123,12 @@ export class ResultsScene extends Phaser.Scene {
             ` Your podium earned you a ride out of town. Use the Travel board at the west end of the street (trip ${usd(opened.travelCostUsd)}).`,
           ),
         banter && h('p', { class: 'muted' }, banter),
-        h('footer', {}, back),
+        h(
+          'footer',
+          {},
+          back,
+          data.quickResult && h('button', { onclick: () => goto('Title') }, 'Main menu'),
+        ),
       ),
     );
     back.focus();

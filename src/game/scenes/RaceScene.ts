@@ -70,6 +70,7 @@ export class RaceScene extends Phaser.Scene {
   private haze = 0;
   private skyAlpha = 1;
   private trackName = '';
+  private quick = false;
   private duel: { rivalId: string; wagerUsd: number } | null = null;
   private light = 1;
   private lineCount = new Map<string, number>();
@@ -113,20 +114,23 @@ export class RaceScene extends Phaser.Scene {
     super('Race');
   }
 
-  create(data: { seed?: number; duel?: { rivalId: string; wagerUsd: number } } = {}): void {
+  create(
+    data: { quick?: boolean; seed?: number; duel?: { rivalId: string; wagerUsd: number } } = {},
+  ): void {
     fitCamera(this);
-    this.duel = data.duel ?? null;
+    this.quick = data.quick === true;
+    this.duel = this.quick ? null : (data.duel ?? null);
     this.lineCount = new Map();
     this.lastLine = null;
     this.bubbleUntil = 0;
-    const state = store.require();
+    const state = this.quick ? null : store.require();
     const cat = store.catalogue;
-    const car = findCar(cat, state.carId)!;
-    const stats = carStats(car, installedParts(cat, state));
-    const seed = data.seed ?? seedFromUrl() ?? state.seed * 1000 + state.raceCount;
-    this.sim = createRace(cat, state.carId, stats, seed, {
-      locationId: state.location,
-      nitrous: state.nitrous,
+    const car = findCar(cat, state?.carId ?? 'mx5-na-1994')!;
+    const stats = carStats(car, state ? installedParts(cat, state) : []);
+    const seed = data.seed ?? seedFromUrl() ?? (state ? state.seed * 1000 + state.raceCount : 42);
+    this.sim = createRace(cat, car.id, stats, seed, {
+      locationId: state?.location,
+      nitrous: state?.nitrous,
       duelWith: this.duel?.rivalId,
     });
     // Duels are run at night, whatever the location looks like by day.
@@ -705,6 +709,10 @@ export class RaceScene extends Phaser.Scene {
     if (this.done) return;
     this.done = true;
     this.cameras.main.setScroll(-OX, -OY);
+    if (this.quick) {
+      goto('Results', { quickResult: result });
+      return;
+    }
     if (this.duel) {
       const won = result.position === 1;
       const r = store.dispatch({ type: 'recordDuel', ...this.duel, won });

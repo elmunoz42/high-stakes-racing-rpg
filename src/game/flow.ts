@@ -18,7 +18,8 @@ export function goto(key: SceneKey, data?: object): void {
   for (const s of game.scene.getScenes(true)) game.scene.stop(s.scene.key);
   clearAll();
   current = key;
-  game.scene.start(key, data);
+  // Phaser reuses the previous scene parameters when data is undefined.
+  game.scene.start(key, data ?? {});
   for (const fn of listeners) fn(key);
 }
 
