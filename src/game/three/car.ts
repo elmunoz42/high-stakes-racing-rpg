@@ -3,7 +3,7 @@ import type { Body } from '../art/cars.ts';
 import { box, paint } from './stage.ts';
 
 // Rounded cross sections, in metres. The nose points along negative Z.
-export function motor(body: Body, color: string) {
+export function motor(body: Body, color: string, driving = true) {
   const root = new T.Group();
   const hatch = body === 'hatch',
     open = body === 'roadster';
@@ -91,7 +91,7 @@ export function motor(body: Body, color: string) {
     box(root, glass, 0, 1.045, -0.75, 1.52, 0.52, 0.045).rotation.x = 0.62;
     box(root, trim, 0, 1.26, -0.6, 1.59, 0.046, 0.06);
   }
-  if (open) {
+  if (open && driving) {
     const helmet = new T.Mesh(
       new T.SphereGeometry(0.197, 20, 14),
       new T.MeshPhongMaterial({ color: '#ffeabe' }),
