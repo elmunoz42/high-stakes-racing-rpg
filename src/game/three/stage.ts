@@ -39,7 +39,7 @@ export function stage(scene: Phaser.Scene, look: LookId) {
   const sun = new T.DirectionalLight(night ? 0xff83be : 0xffe3bb, night ? 1.7 : 2.25);
   sun.position.set(-8, 8, 4);
   world.add(sun);
-  const sky = panorama(look, haze);
+  const sky = scene.scene.key === 'Interior' ? new T.Group() : panorama(look, haze);
   world.add(sky);
   const textures = new Map<string, T.Texture>();
   function texture(key: string) {
@@ -62,6 +62,8 @@ export function stage(scene: Phaser.Scene, look: LookId) {
         }
       }
     });
+    world.clear();
+    textures.clear();
     gpu.renderLists.dispose();
   });
   return {

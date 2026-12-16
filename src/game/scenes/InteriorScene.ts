@@ -1,3 +1,4 @@
+import { room } from '../three/room.ts';
 import Phaser from 'phaser';
 import { fitCamera } from '../view.ts';
 import { findCar, findCharacter } from '../../data/catalogue.ts';
@@ -32,6 +33,7 @@ interface Npc {
 
 /** Inside a building: one person behind a counter, or a bar full of racers. */
 export class InteriorScene extends Phaser.Scene {
+  private space: ReturnType<typeof room>;
   private walker!: Walker;
   private buildingId = '';
   private npcs: Npc[] = [];
@@ -62,19 +64,21 @@ export class InteriorScene extends Phaser.Scene {
     personTextures(this, 'player', PLAYER_LOOK, 'player');
     if (building.sign && building.room)
       localTextures(this, building.art, building.room, building.sign, building.kind === 'bar');
-    this.add
-      .image(0, 0, building.room ?? 'room-garage')
-      .setOrigin(0, 0)
-      .setScale(1 / HI);
-    if (building.kind === 'garage') {
-      const car = findCar(store.catalogue, state.carId);
-      if (car)
-        this.add
-          .image(171, 139, carSideTexture(this, car.game.body, car.game.color))
-          .setOrigin(0.5, 1)
-          .setScale(1.45 / HI);
+    const car = findCar(store.catalogue, state.carId);
+    this.space = room(this, building, car?.game);
+    if (!this.space) {
+      this.add
+        .image(0, 0, building.room ?? 'room-garage')
+        .setOrigin(0, 0)
+        .setScale(1 / HI);
+      if (building.kind === 'garage') {
+        if (car)
+          this.add
+            .image(171, 139, carSideTexture(this, car.game.body, car.game.color))
+            .setOrigin(0.5, 1)
+            .setScale(1.45 / HI);
+      }
     }
-
     const tags: HTMLElement[] = [];
     this.npcs = ids.flatMap((id, i) => {
       const persona = findCharacter(store.catalogue, id);
@@ -113,6 +117,7 @@ export class InteriorScene extends Phaser.Scene {
 
     mount('room-tags', h('div', { class: 'room-tags', 'aria-hidden': 'true' }, tags));
     this.walker = new Walker(this, 'player@4', 60, FLOOR_Y, 16, 368, 2, 4);
+    this.space?.(this.walker.x);
     const kb = this.input.keyboard!;
     const K = Phaser.Input.Keyboard.KeyCodes;
     this.interactKeys = [
@@ -181,6 +186,7 @@ export class InteriorScene extends Phaser.Scene {
       return;
     }
     const x = this.walker.x;
+    this.space?.(x);
     const reach = this.npcs.length > 1 ? 20 : RANGE + 12;
     const npc = this.npcs
       .filter((n) => Math.abs(x - n.x) < reach)
