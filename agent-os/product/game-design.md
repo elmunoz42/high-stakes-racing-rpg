@@ -20,6 +20,13 @@ Garage/Map -> travel to a race location
 A session of about 15 minutes should fit one town visit and one race. Time in
 town and time on track should be roughly equal.
 
+## Quick Race
+
+From the title screen, guests can jump directly into the first race with a
+stock MX-5. The normal countdown, rivals, three laps and finishing order
+apply. Players can replay or return to the title. Quick Race has no career
+rewards, unlocks or saves.
+
 ## The race
 
 - A 3D chase camera follows curves, hills, roadside scenery and AI rivals.

@@ -15,6 +15,13 @@ carry a source link and the date the price was checked. Six race locations
 open up as you finish on the podium, and every one has a bar where you can
 talk to the other racers and challenge them to a night race for money.
 
+## Quick Race
+
+Choose **Quick Race** on the title screen to drive a stock Mazda MX-5 Miata
+against five rivals for three laps of Harbour Loop. **Race again** puts the
+next driver on the grid. **Main menu** returns to the title. Quick races
+never create or change a career save.
+
 ## Run it
 
 Requires Node 22.

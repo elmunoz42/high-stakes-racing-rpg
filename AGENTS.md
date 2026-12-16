@@ -38,12 +38,13 @@ Read in this order before doing anything:
 
 Current state: M1 vertical slice and four follow-up specs are done and merged
 to `main` (PR #1): race feel, cars/locations/nitrous, bars and duels, and
-look/world map/gamepad. Stories US-001 to US-019 at demo level. The game is
+look/world map/gamepad. Stories US-001 to US-020 at demo level. The game is
 called "High Stakes - Racing RPG". Six locations, six cars, fifteen
 characters, an overworld map, gamepad support. The 3D branch draws a 1280×720
 Three.js world under a transparent 768×432 Phaser layer. The original 384×216
 layout, illustrated cast and classic fallback remain. Art lives in
 `src/game/art/` and `src/game/three/`.
+Quick Race from the title skips career setup and never writes a save.
 Next: M2 (garage and economy depth); shape it with the shape-spec skill first.
 
 Running things: `npm run dev` (real characters, needs `OPENAI_API_KEY` in

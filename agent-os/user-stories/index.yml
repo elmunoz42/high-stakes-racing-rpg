@@ -153,3 +153,11 @@ US-019:
   tags: [art, title, race]
   sets: [demo, production]
   source: spec:2026-11-18-1200-look-map-and-gamepad
+
+US-020:
+  file: US-020-quick-race.md
+  title: Jump straight into a quick race
+  status: verified
+  tags: [title, race, save]
+  sets: [demo, production]
+  source: manual
