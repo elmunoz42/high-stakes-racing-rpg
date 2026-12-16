@@ -25,9 +25,11 @@
   },
   "dependencies": {
     "@hono/node-server": "2.1.6",
+    "@types/three": "0.187.0",
     "hono": "4.13.17",
     "openai": "7.55.0",
     "phaser": "4.2.1",
+    "three": "0.187.0",
     "zod": "4.6.7"
   },
   "devDependencies": {

@@ -22,7 +22,7 @@ const game = new Phaser.Game({
   // that is within a pixel of the previous one, which turns the one-pixel-tall
   // ground strips near the horizon into slivers that let the backing through.
   render: { pathDetailThreshold: 0 },
-  backgroundColor: '#0b0d17',
+  transparent: true,
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   scene: [
     BootScene,
