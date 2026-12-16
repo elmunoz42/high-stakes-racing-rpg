@@ -27,7 +27,7 @@ Rules for agents:
 
 ## Project: High Stakes - Racing RPG
 
-A browser game that is half retro pseudo-3D street-car racer and half
+A browser game that is half 3D arcade street-car racer and half
 side-scrolling RPG whose characters talk through LLM inference.
 
 Read in this order before doing anything:
@@ -40,8 +40,10 @@ Current state: M1 vertical slice and four follow-up specs are done and merged
 to `main` (PR #1): race feel, cars/locations/nitrous, bars and duels, and
 look/world map/gamepad. Stories US-001 to US-019 at demo level. The game is
 called "High Stakes - Racing RPG". Six locations, six cars, fifteen
-characters, an overworld map, gamepad support. Everything draws at 768×432
-over a 384×216 layout; all art is generated in code under `src/game/art/`.
+characters, an overworld map, gamepad support. The 3D branch draws a 1280×720
+Three.js world under a transparent 768×432 Phaser layer. The original 384×216
+layout, illustrated cast and classic fallback remain. Art lives in
+`src/game/art/` and `src/game/three/`.
 Next: M2 (garage and economy depth); shape it with the shape-spec skill first.
 
 Running things: `npm run dev` (real characters, needs `OPENAI_API_KEY` in

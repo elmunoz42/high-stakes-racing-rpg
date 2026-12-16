@@ -14,7 +14,7 @@ verified_level: demo
 last_verified: 2026-12-15
 ---
 
-As a player, I want to walk a side-scrolling town and go into its buildings, so that the race location feels like a place.
+As a player, I want to walk a side-scrolling town with perspective streets and interiors and go into its buildings, so that the race location feels like a place.
 
 ## Acceptance criteria
 

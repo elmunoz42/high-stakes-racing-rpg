@@ -64,6 +64,12 @@ recognised pad on Mac and Windows). Stories US-012 (extended), US-018, US-019.
 Pulls the world map forward from M3 and gamepad support and part of the art
 forward from M4.
 
+## 3D graphics branch (2026-12-15)
+
+`codex/arcade-3d` introduces a WebGL chase camera, 3D street and room scenery
+and a title showroom. The same simulation, career and dialogue code drive
+both views. US-002, US-007 and US-019 cover the transition.
+
 ## M2: Garage and economy depth
 
 - Catalogue grows to about 10 cars and 80 parts, all sourced
@@ -107,6 +113,5 @@ forward from M4.
 
 ## Later / ideas
 
-- Optional real-3D race renderer behind the race engine interface
 - Time-attack ghosts and shareable builds
 - Voice for characters

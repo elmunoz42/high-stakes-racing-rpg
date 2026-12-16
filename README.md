@@ -2,9 +2,9 @@
 
 A browser game in two equal halves:
 
-- **The race:** retro pseudo-3D street-car racing against five AI rivals on
-  the Harbour Loop.
-- **The paddock:** a side-scrolling waterfront town where your coach, your
+- **The race:** 3D street-car racing against five AI rivals across six
+  circuits, plus one-on-one night duels.
+- **The paddock:** side-scrolling 3D streets where your coach, your
   mechanic, the parts counter and a sponsor rep are characters driven by
   OpenAI GPT-6 Luna. You can haggle, get parts fitted, negotiate deals and
   get coached. What they say can change your career, but every change is
@@ -39,6 +39,14 @@ npm run dev:mock
 
 Open http://localhost:5173. The API runs on port 8787 and Vite proxies
 `/api` to it. Your career saves automatically in the browser.
+
+## Graphics
+
+WebGL 2 enables the 1280×720 chase camera, animated showroom and 3D paddock.
+The walker, cast, portraits and signs retain their original illustrated style.
+The classic renderer loads automatically when WebGL 2 is unavailable. To
+compare both views with the same browser save, open `/?graphics=classic`
+on the same origin. Both renderers use the same fixed-step simulation.
 
 ## Controls
 

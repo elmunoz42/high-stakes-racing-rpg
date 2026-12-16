@@ -9,12 +9,12 @@ sets: [demo, production]
 verify: [browser, unit]
 tests:
   e2e: [tests/e2e/stories/US-007.spec.ts, tests/e2e/stories/US-007-ground.spec.ts]
-  unit: [src/race/sim.test.ts, src/race/projection.test.ts, src/race/feel.test.ts]
+  unit: [src/race/sim.test.ts, src/race/projection.test.ts, src/race/feel.test.ts, src/game/three/course.test.ts]
 verified_level: demo
 last_verified: 2026-12-15
 ---
 
-As a player, I want to race my car against rivals on a pseudo-3D road, so that the build and the advice pay off on track.
+As a player, I want to race my car against rivals on a 3D road, so that the build and the advice pay off on track.
 
 ## Acceptance criteria
 

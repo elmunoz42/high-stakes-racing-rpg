@@ -23,7 +23,7 @@ sponsor rep, your coach) are actual characters you can talk to about anything.
 
 A browser game with two halves of **equal weight**:
 
-1. **The race.** Retro pseudo-3D (sprite-scaled road) arcade racing in street
+1. **The race.** 3D arcade racing in street
    cars, against AI rivals, on original circuits and street courses.
 2. **The paddock.** At every race location you walk a side-scrolling town and
    talk to the people there. Every character is driven by LLM inference with a
@@ -51,6 +51,6 @@ What makes it different:
   characters, art, music or UI. All of those are original.
 - **Facts, not logos.** Real cars and parts appear by name with factual specs
   and prices. No manufacturer logos, badges or official artwork; car art is
-  original pixel art. Sponsors and teams in the fiction are invented.
+  original meshes and pixel art. Sponsors and teams in the fiction are invented.
 - **The engine is the referee.** Money, inventory and car stats change only
   through validated game actions, never because a model said so.

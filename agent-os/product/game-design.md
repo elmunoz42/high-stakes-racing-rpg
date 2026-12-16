@@ -12,7 +12,7 @@ Garage/Map -> travel to a race location
         mechanic   installs and tunes, diagnoses, has opinions
         parts      sells real parts, can be haggled with
         sponsor    offers deals with objectives and payouts
-   -> RACE (pseudo-3D): qualify by car class, race AI rivals
+   -> RACE (3D): qualify by car class, race AI rivals
    -> RESULTS: prize money, sponsor payout, reactions from the cast
    -> back to town (they all have something to say about how it went)
 ```
@@ -22,8 +22,9 @@ town and time on track should be roughly equal.
 
 ## The race
 
-- Sprite-scaled pseudo-3D road: curves, hills, roadside scenery, traffic of AI
-  rivals. Fixed timestep simulation (60 Hz), seeded RNG, pure TypeScript.
+- A 3D chase camera follows curves, hills, roadside scenery and AI rivals.
+  A classic sprite-scaled renderer shares the same fixed timestep simulation
+  (60 Hz, seeded RNG, pure TypeScript).
 - Controls: steer, throttle, brake, handbrake (Space) for slides. Keyboard first.
 - Handling: the car answers the wheel with a little lag; past the grip limit it
   pushes wide and scrubs speed; rear-drive cars can power-slide, front-drive

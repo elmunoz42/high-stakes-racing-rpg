@@ -1,7 +1,7 @@
 # Tech Stack
 
 Decisions confirmed with the owner on 2026-11-09:
-retro pseudo-3D racing, local-only LLM hosting for now, demo testing level,
+originally pseudo-3D racing, local-only LLM hosting for now, demo testing level,
 OpenAI GPT-6 Luna for character dialogue.
 
 ## Frontend (the game)
@@ -11,11 +11,11 @@ OpenAI GPT-6 Luna for character dialogue.
 - **Phaser** (latest stable major; confirm the current version at install time
   and pin it) for scenes, input, audio, asset loading, tilemaps and the
   side-scroller physics.
-- **Pseudo-3D road renderer written in-house** as a pure TypeScript module
-  (segment projection, curves, hills, sprite scaling). It produces draw data;
-  a thin Phaser scene draws it. No Three.js / real 3D in scope. The race engine
-  sits behind an interface so a 3D renderer could replace it later without
-  touching the RPG side.
+- **Three.js and WebGL 2** on the 3D branch. `src/game/three/` renders the
+  showroom, street, interiors and races on a shared 1280×720 surface behind
+  Phaser. The renderer reads the existing simulation and catalogue. Scene
+  shutdown releases its geometry, textures and materials. Classic projection
+  remains available via `?graphics=classic` or when WebGL 2 is unavailable.
 - **Pixel art**, laid out in a 384x216 world but drawn on a 768x432 canvas
   with every camera zoomed 2x (`src/game/view.ts`). The target look is 90s
   arcade hardware (NeoGeo-class): retro, but finer than 16-bit. Cars, people,
@@ -25,7 +25,7 @@ OpenAI GPT-6 Luna for character dialogue.
   that finer grid. Tile sprites scroll in texture pixels, so their positions
   are multiplied by HI; parallax strips move in whole device pixels. Shapes are shaded in tone ramps (warm highlights, cool
   shadows), rim-lit, and outlined in a dark tone of their own colour (`finish`).
-  Race cars are a small 3D model projected with the race camera; people are
+  Classic race cars are a small 3D model projected with the race camera; people are
   drawn from angled shapes. `scripts/shots.ts` takes the same review shots
   every time for before/after comparisons.
   Placeholder art is acceptable until the art milestone; keep art swappable
